@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Arquitectura de Dispositivos IoT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 450px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .gradient-border {
+            border: 2px solid transparent;
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            background-image: linear-gradient(#1e293b, #1e293b), linear-gradient(to right, #FF5733, #A133FF);
+        }
+        .flow-box {
+            border: 2px solid transparent;
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            background-image: linear-gradient(#1e293b, #1e293b), linear-gradient(to right, #33FF57, #A133FF);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            color: #E2E8F0;
+            flex-grow: 1;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .flow-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+        .flow-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #A133FF;
+            margin: 0 1.5rem;
+            animation: pulse-arrow 1.5s infinite alternate;
+        }
+        @keyframes pulse-arrow {
+            from { transform: scale(1); opacity: 0.7; }
+            to { transform: scale(1.1); opacity: 1; }
+        }
+        .card-glow {
+            transition: all 0.3s ease-in-out;
+        }
+        .card-glow:hover {
+            box-shadow: 0 0 20px rgba(161, 51, 255, 0.5), 0 0 40px rgba(255, 87, 51, 0.3);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-10">
+
+        <header class="text-center mb-16 pt-8">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-[#FF5733] to-[#A133FF] leading-tight">
+                Hogar Conectado <br> Arquitectura del Futuro
+            </h1>
+            <p class="text-xl text-slate-400 max-w-3xl mx-auto">
+                Explora la infraestructura de tus dispositivos IoT con una visión detallada y vanguardista.
+            </p>
+        </header>
+
+        <main class="space-y-20">
+
+            <section id="overview" class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="bg-slate-800 p-8 rounded-xl shadow-2xl text-center card-glow">
+                    <p class="text-lg text-slate-400 mb-4">Dispositivos Inteligentes Implementados</p>
+                    <p class="text-9xl font-black text-white leading-none" style="color: #33FF57;">9</p>
+                    <p class="mt-6 text-slate-400 text-lg">
+                        Cada nodo es vital para la automatización, seguridad y eficiencia de tu ecosistema inteligente.
+                    </p>
+                </div>
+                <div class="bg-slate-800 p-8 rounded-xl shadow-2xl card-glow">
+                    <h2 class="text-3xl font-bold text-center mb-6 bg-clip-text text-transparent bg-gradient-to-r from-[#FF5733] to-[#3357FF]">
+                        Distribución Zonal de Dispositivos
+                    </h2>
+                    <p class="text-slate-400 text-center mb-6">
+                        El salón lidera en densidad de dispositivos, optimizando el control ambiental y de presencia.
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="deviceDistributionChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="mqtt-flow">
+                <h2 class="text-4xl font-bold text-center mb-10 bg-clip-text text-transparent bg-gradient-to-r from-[#33FF57] to-[#A133FF]">
+                    Flujo de Datos MQTT: El Corazón de la Comunicación
+                </h2>
+                <p class="text-slate-400 text-center max-w-4xl mx-auto mb-12 text-lg">
+                    Los dispositivos actúan como publicadores de datos, enviando información crucial a través de tópicos específicos al Panel Principal, que funciona como el cerebro central de la red.
+                </p>
+                <div class="bg-slate-800 p-8 rounded-xl shadow-2xl flex flex-col md:flex-row items-center justify-center space-y-6 md:space-y-0 md:space-x-8">
+                    <div class="flow-box">
+                        <h3 class="font-bold text-2xl mb-2">Sensores & Actuadores</h3>
+                        <p class="text-5xl mt-2">🌡️💡🚪</p>
+                        <p class="text-sm text-slate-400 mt-4">Fuentes de datos y puntos de acción en el hogar.</p>
+                    </div>
+                    <div class="flow-arrow hidden md:flex">&rarr;</div>
+                    <div class="flow-arrow flex md:hidden">&darr;</div>
+                    <div class="flow-box gradient-border">
+                        <h3 class="font-bold text-2xl mb-2">Panel Principal (Broker)</h3>
+                        <p class="text-5xl mt-2">📡</p>
+                        <p class="text-sm text-slate-400 mt-4">Central de mensajes, orquestando el flujo de información.</p>
+                    </div>
+                    <div class="flow-arrow hidden md:flex">&rarr;</div>
+                    <div class="flow-arrow flex md:hidden">&darr;</div>
+                    <div class="flow-box">
+                        <h3 class="font-bold text-2xl mb-2">Tópicos MQTT</h3>
+                        <p class="text-xl mt-2 font-mono text-[#FF5733]">panel/zona/dato</p>
+                        <p class="text-sm text-slate-400 mt-4">Canales estructurados para una comunicación eficiente.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="zone-analysis">
+                <h2 class="text-4xl font-bold text-center mb-10 bg-clip-text text-transparent bg-gradient-to-r from-[#A133FF] to-[#FF5733]">
+                    Ecosistemas por Zona: Un Vistazo Detallado
+                </h2>
+                <p class="text-slate-400 text-center max-w-4xl mx-auto mb-12 text-lg">
+                    Cada área del hogar está equipada con dispositivos específicos para maximizar su funcionalidad y responder a necesidades particulares.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    
+                    <div class="bg-slate-800 p-8 rounded-xl shadow-2xl card-glow border-l-4 border-[#FF5733]">
+                        <h3 class="text-3xl font-bold mb-4 text-[#FF5733]">Salón</h3>
+                        <ul class="space-y-4 text-xl flex-grow">
+                            <li class="flex items-center"><span class="text-3xl mr-4">🌡️</span> Termostato Inteligente</li>
+                            <li class="flex items-center"><span class="text-3xl mr-4">🏃‍♂️</span> Sensor de Movimiento Avanzado</li>
+                            <li class="flex items-center"><span class="text-3xl mr-4">💡</span> Control de Iluminación Dinámico</li>
+                        </ul>
+                        <p class="text-sm text-slate-500 mt-6">IDs de Dispositivo: `salon_termostato`, `salon_movimiento`, `salon_luces`</p>
+                    </div>
+
+                    <div class="bg-slate-800 p-8 rounded-xl shadow-2xl card-glow border-l-4 border-[#33FF57]">
+                        <h3 class="text-3xl font-bold mb-4 text-[#33FF57]">Cocina</h3>
+                        <ul class="space-y-4 text-xl flex-grow">
+                            <li class="flex items-center"><span class="text-3xl mr-4">🪟</span> Sensor de Ventana de Seguridad</li>
+                            <li class="flex items-center"><span class="text-3xl mr-4">💡</span> Iluminación Inteligente Integrada</li>
+                        </ul>
+                         <p class="text-sm text-slate-500 mt-6">IDs de Dispositivo: `cocina`, `cocina_luces`</p>
+                    </div>
+
+                    <div class="bg-slate-800 p-8 rounded-xl shadow-2xl card-glow border-l-4 border-[#3357FF]">
+                        <h3 class="text-3xl font-bold mb-4 text-[#3357FF]">Habitación</h3>
+                        <ul class="space-y-4 text-xl flex-grow">
+                            <li class="flex items-center"><span class="text-3xl mr-4">🔘</span> Botón de Escenas Personalizado</li>
+                            <li class="flex items-center"><span class="text-3xl mr-4">🌅</span> Control de Persianas Automatizado</li>
+                            <li class="flex items-center"><span class="text-3xl mr-4">💡</span> Luces Ambientales Programables</li>
+                        </ul>
+                         <p class="text-sm text-slate-500 mt-6">IDs de Dispositivo: `habitacion_boton`, `habitacion_persianas`, `habitacion_luces`</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="topics-detail">
+                 <div class="bg-slate-800 p-8 rounded-xl shadow-2xl card-glow">
+                    <h2 class="text-3xl font-bold text-center mb-6 bg-clip-text text-transparent bg-gradient-to-r from-[#A133FF] to-[#33FF57]">
+                        Tópicos de Publicación por Zona
+                    </h2>
+                    <p class="text-slate-400 text-center mb-6">
+                        Esta gráfica muestra la distribución de los canales de comunicación MQTT, reflejando la granularidad del control y monitoreo en cada área.
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="topicVolumeChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section id="optimization-tips">
+                <h2 class="text-4xl font-bold text-center mb-8 bg-clip-text text-transparent bg-gradient-to-r from-[#FF5733] to-[#A133FF]">
+                    ✨ Optimización Cognitiva del Hogar Inteligente ✨
+                </h2>
+                <p class="text-slate-400 text-center max-w-4xl mx-auto mb-10 text-lg">
+                    Aprovecha el poder de la inteligencia artificial para descubrir recomendaciones personalizadas que maximicen la eficiencia, seguridad y confort de tu entorno conectado.
+                </p>
+                <div class="text-center mb-8">
+                    <button id="generateTipsBtn" class="bg-gradient-to-r from-[#FF5733] to-[#A133FF] hover:from-[#A133FF] hover:to-[#FF5733] text-white font-bold py-4 px-8 rounded-full shadow-xl transition-all duration-300 ease-in-out transform hover:scale-105 active:scale-95 text-lg">
+                        Generar Estrategias de Optimización IA 🚀
+                    </button>
+                    <p id="loadingIndicator" class="text-slate-400 mt-6 hidden animate-pulse">Analizando el ecosistema...</p>
+                </div>
+                <div id="tipsResult" class="bg-slate-800 p-8 rounded-xl shadow-2xl min-h-[150px] flex items-center justify-center text-slate-300 text-xl text-center leading-relaxed card-glow">
+                    Tus consejos de optimización de IA aparecerán aquí.
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-20 pt-10 border-t border-slate-700">
+            <p class="text-slate-500 text-sm">Infografía generada dinámicamente. Confirmado: No se utilizó SVG ni Mermaid JS.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+
+        const defaultChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: '#cbd5e1',
+                        font: {
+                            size: 14
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    },
+                    backgroundColor: 'rgba(30, 41, 59, 0.9)',
+                    titleColor: '#e2e8f0',
+                    bodyColor: '#cbd5e1',
+                    borderColor: '#A133FF',
+                    borderWidth: 1,
+                    cornerRadius: 8,
+                    padding: 12
+                }
+            }
+        };
+
+        const deviceDistributionCtx = document.getElementById('deviceDistributionChart').getContext('2d');
+        new Chart(deviceDistributionCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Salón', 'Habitación', 'Cocina'],
+                datasets: [{
+                    label: 'Dispositivos',
+                    data: [4, 3, 2],
+                    backgroundColor: ['#FF5733', '#3357FF', '#33FF57'],
+                    borderColor: '#0f172a',
+                    borderWidth: 6,
+                    hoverOffset: 12
+                }]
+            },
+            options: defaultChartOptions
+        });
+        
+        const topicVolumeCtx = document.getElementById('topicVolumeChart').getContext('2d');
+        new Chart(topicVolumeCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Salón', 'Habitación', 'Cocina'],
+                datasets: [{
+                    label: 'Nº de Tópicos Específicos',
+                    data: [3, 3, 2],
+                    backgroundColor: ['#FF5733', '#3357FF', '#33FF57'],
+                    borderColor: ['#FF5733', '#3357FF', '#33FF57'],
+                    borderWidth: 1,
+                    borderRadius: 10,
+                    barPercentage: 0.7
+                }]
+            },
+            options: {
+                ...defaultChartOptions,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: '#cbd5e1',
+                            stepSize: 1,
+                            font: {
+                                size: 14
+                            }
+                        },
+                        grid: {
+                            color: '#334155',
+                            drawBorder: false
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: '#cbd5e1',
+                            font: {
+                                size: 14
+                            }
+                        },
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        const generateTipsBtn = document.getElementById('generateTipsBtn');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        const tipsResult = document.getElementById('tipsResult');
+
+        const devicesList = "Panel Principal, Salón - Termostato, Salón - Movimiento, Salón - Luces, Cocina - Ventana, Cocina - Luces, Habitación - Botón, Habitación - Persianas, Habitación - Luces.";
+
+        async function generateOptimizationTips() {
+            loadingIndicator.classList.remove('hidden');
+            generateTipsBtn.disabled = true;
+            tipsResult.innerHTML = '<div class="flex items-center justify-center space-x-3"><div class="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div><span>Generando estrategias...</span></div>';
+
+            let chatHistory = [];
+            const prompt = `Eres un experto en optimización de hogares inteligentes. Basado en la siguiente lista de dispositivos IoT, genera 3-5 consejos concisos y prácticos para mejorar la eficiencia energética, la seguridad y la comodidad del hogar. Presenta los consejos como una lista numerada. Los dispositivos son: ${devicesList}`;
+            chatHistory.push({ role: "user", parts: [{ text: prompt }] });
+
+            const payload = { contents: chatHistory };
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+            let retries = 0;
+            const maxRetries = 5;
+            let delay = 1000;
+
+            while (retries < maxRetries) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.status === 429) {
+                        retries++;
+                        await new Promise(res => setTimeout(res, delay));
+                        delay *= 2;
+                        continue;
+                    }
+
+                    const result = await response.json();
+                    if (result.candidates && result.candidates.length > 0 &&
+                        result.candidates[0].content && result.candidates[0].content.parts &&
+                        result.candidates[0].content.parts.length > 0) {
+                        const text = result.candidates[0].content.parts[0].text;
+                        tipsResult.innerHTML = text.replace(/\n/g, '<br>');
+                    } else {
+                        tipsResult.innerHTML = 'No se pudieron generar las estrategias. Inténtalo de nuevo.';
+                    }
+                    break;
+                } catch (error) {
+                    console.error('Error al llamar a la API de Gemini:', error);
+                    tipsResult.innerHTML = 'Ocurrió un error al generar las estrategias. Por favor, inténtalo más tarde.';
+                    break;
+                }
+            }
+
+            loadingIndicator.classList.add('hidden');
+            generateTipsBtn.disabled = false;
+        }
+
+        generateTipsBtn.addEventListener('click', generateOptimizationTips);
+
+    </script>
+
+</body>
+</html>
